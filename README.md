@@ -56,7 +56,10 @@ src/
   features/courses/           Catalog logic and course card components
   features/jobs/              Job search behavior
   pages/                      Home, Courses, and Jobs page assembly
-  styles/                     Shared and page styles
+  styles/                     Tokens, shared rules, and page styles
+    tokens.css               Colors and typography tokens
+    global.css               Shared rules and existing Home/Courses styles
+    pages/jobs.css           Jobs page styles
 ```
 
 ## Project ownership
