@@ -2,7 +2,7 @@ const navigation = [['home', 'Home'], ['courses', 'Courses'], ['jobs', 'Jobs']]
 
 export default function SiteHeader({ page, sectionLinks = [] }) {
   const links = page === 'home'
-    ? ['/', './courses/', './jobs/']
+    ? ['./', './courses/', './jobs/']
     : page === 'courses'
       ? ['../', './', '../jobs/']
       : ['../', '../courses/', './']
