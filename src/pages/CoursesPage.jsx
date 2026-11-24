@@ -8,90 +8,9 @@ import {
   Search,
   X,
 } from "lucide-react";
-import catalog from "../data/courses.json";
+import { AccessPill, ResourceCard } from "../features/courses/ResourceCard";
+import { accessOptions, catalog, matchesAccess, platformFor, subjects } from "../features/courses/catalog";
 import PageLayout from "../components/PageLayout";
-
-// 02 course index subjects filters
-const subjects = [
-  "All",
-  ...Array.from(new Set(catalog.flatMap((item) => item.subjects))).sort(),
-];
-
-// 02 course index access filters
-const accessOptions = [
-  "All access",
-  "Completely free",
-  "Free learning / audit",
-];
-
-// 02 course index access filter matches
-const matchesAccess = (item, access) =>
-  access === "All access" ||
-  (access === "Completely free"
-    ? item.access === access
-    : /free learning|audit/i.test(item.access));
-
-// 02 course index platform for
-const platformFor = (item) =>
-  item.platform ||
-  (item.url.includes("ocw.mit.edu")
-    ? "MIT OpenCourseWare"
-    : item.url.includes("oyc.yale.edu")
-      ? "Open Yale Courses"
-      : item.url.includes("open.edu/openlearn")
-        ? "OpenLearn"
-        : item.url.includes("pll.harvard.edu")
-          ? "Harvard Online"
-          : item.institution);
-
-// 01 university collections access pill
-function AccessPill({ access }) {
-  return (
-    <span
-      className={`access-pill ${access === "Completely free" ? "open" : ""}`}
-    >
-      <i />
-      {access}
-    </span>
-  );
-}
-
-// 02 course index resource card
-function ResourceCard({ item, index }) {
-  return (
-    <article className="resource-card">
-      <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
-      <div className="card-body">
-        <div className="card-meta">
-          <span>{item.institution}</span>
-          <span>{platformFor(item)}</span>
-          <span>{item.format}</span>
-        </div>
-        <h3>{item.name}</h3>
-        <p>{item.description}</p>
-        <div className="tags">
-          {item.subjects.slice(0, 3).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-      </div>
-      <div className="card-action">
-        <div>
-          <AccessPill access={item.access} />
-          <small>{item.certificate}</small>
-        </div>
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${item.name}`}
-        >
-          <ArrowUpRight />
-        </a>
-      </div>
-    </article>
-  );
-}
 
 export default function CoursesPage() {
   const [query, setQuery] = useState("");

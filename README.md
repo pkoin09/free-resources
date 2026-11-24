@@ -46,6 +46,19 @@ The site uses semantic landmarks, keyboard-visible focus styles, skip links, lab
 
 Directory code and original copy may be reused under the MIT License. University names and course materials belong to their respective institutions.
 
+## Project map
+
+```text
+src/
+  app/App.jsx                 Page selection and page metadata
+  components/                 Shared header, footer, and page layout
+  data/courses.json           University and course catalog
+  features/courses/           Catalog logic and course card components
+  features/jobs/              Job search behavior
+  pages/                      Home, Courses, and Jobs page assembly
+  styles/                     Shared and page styles
+```
+
 ## Project ownership
 
 - `src/pages/` assembles each page and its sections.
