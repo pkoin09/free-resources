@@ -15,7 +15,7 @@ Create a production build with `pnpm build`. The generated site is written to `d
 
 ## Maintain the catalog
 
-All listings live in `src/catalog.json`. Add or edit an object there; the subject dropdown is generated automatically from the `subjects` arrays.
+All listings live in `src/data/courses.json`. Add or edit an object there; the subject dropdown is generated automatically from the `subjects` arrays.
 
 Each listing should:
 
@@ -40,7 +40,7 @@ Vite uses a relative production base, so the site works for both user/organizati
 
 ## Accessibility
 
-The site uses semantic landmarks, keyboard-visible focus styles, a skip link, labeled controls, live result counts, mobile navigation, and reduced-motion support. Please preserve these behaviors when changing the design.
+The site uses semantic landmarks, keyboard-visible focus styles, skip links, labeled controls, live result counts, and reduced-motion support. Please preserve these behaviors when changing the design.
 
 ## License
 

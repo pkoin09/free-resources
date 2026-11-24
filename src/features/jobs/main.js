@@ -1,5 +1,7 @@
 // Curated source guide based on the initial corridor research.
-(function () {
+export function initializeJobsPage() {
+  if (document.documentElement.dataset.jobsInitialized === 'true') return;
+  document.documentElement.dataset.jobsInitialized = 'true';
   'use strict';
 
   // Each entry links to a place to search or get employment help. Entries are
@@ -271,4 +273,4 @@
       }
     });
   });
-})();
+}

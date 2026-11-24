@@ -1,20 +1,21 @@
-const navigation = [
-  ['home', 'Home', '/'],
-  ['courses', 'Courses', '/courses/'],
-  ['jobs', 'Jobs', '/jobs/'],
-]
+const navigation = [['home', 'Home'], ['courses', 'Courses'], ['jobs', 'Jobs']]
 
 export default function SiteHeader({ page, sectionLinks = [] }) {
+  const links = page === 'home'
+    ? ['/', './courses/', './jobs/']
+    : page === 'courses'
+      ? ['../', './', '../jobs/']
+      : ['../', '../courses/', './']
   return (
     <>
       <header className={`topbar${page === 'home' ? ' home-topbar' : ''}`}>
-        <a className="wordmark" href="/">
+        <a className="wordmark" href={links[0]}>
           <b>FR</b>
           <span>Free<br />Resources</span>
         </a>
         <nav className="top-tabs" aria-label="Main navigation">
-          {navigation.map(([key, label, href]) => (
-            <a href={href} aria-current={page === key ? 'page' : undefined} key={key}>{label}</a>
+          {navigation.map(([key, label], index) => (
+            <a href={links[index]} aria-current={page === key ? 'page' : undefined} key={key}>{label}</a>
           ))}
         </nav>
       </header>

@@ -8,7 +8,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import catalog from "./catalog.json";
+import catalog from "../data/courses.json";
+import PageLayout from "../components/PageLayout";
 
 // 02 course index subjects filters
 const subjects = [
@@ -92,7 +93,7 @@ function ResourceCard({ item, index }) {
   );
 }
 
-export default function App() {
+export default function CoursesPage() {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("All");
   const [platform, setPlatform] = useState("All platforms");
@@ -128,27 +129,16 @@ export default function App() {
     setShowAll(false);
   };
   return (
-    <>
-      <header className="topbar">
-        <a className="wordmark" href="../">
-          <b>FR</b>
-          <span>
-            Free
-            <br />
-            Resources
-          </span>
-        </a>
-        <nav className="top-tabs" aria-label="Main navigation">
-          <a href="../">Home</a>
-          <a href="./" aria-current="page">Courses</a>
-          <a href="../jobs/">Jobs</a>
-        </nav>
-      </header>
-      <nav className="sub-tabs" aria-label="Course sections">
-        <a href="#explore">Course index</a>
-        <a href="#universities">University collections</a>
-        <a href="#about">Research notes</a>
-      </nav>
+    <PageLayout
+      page="courses"
+      skipLink={{ href: "#explore", label: "Skip to course search" }}
+      sectionLinks={[
+        ["Course index", "#explore"],
+        ["University collections", "#universities"],
+        ["Research notes", "#about"],
+      ]}
+      footerDescription="A research directory of publicly accessible university learning."
+    >
       <main id="top">
         {/* 01 university collections */}
         <section className="university-section" id="universities">
@@ -359,22 +349,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      {/* footer */}
-      <footer>
-        <a className="wordmark inverted" href="../">
-          <b>FR</b>
-          <span>
-            Free
-            <br />
-            Resources
-          </span>
-        </a>
-        <p>A research directory of publicly accessible university learning.</p>
-        <div>
-          <a href="../jobs/">South Bay Job Guide</a>
-        </div>
-      </footer>
-    </>
+    </PageLayout>
   );
 }
