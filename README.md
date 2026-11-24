@@ -45,3 +45,14 @@ The site uses semantic landmarks, keyboard-visible focus styles, a skip link, la
 ## License
 
 Directory code and original copy may be reused under the MIT License. University names and course materials belong to their respective institutions.
+
+## Project ownership
+
+- `src/pages/` assembles each page and its sections.
+- `src/components/` contains UI shared across pages, including the site header, footer, and page layout.
+- `src/features/<name>/` owns a page domain's components, data, and behavior.
+- `src/styles/` owns shared design foundations and page-specific styles.
+- `src/data/` contains site-wide data shared by multiple domains; domain-specific data belongs in its feature folder.
+- `src/app/` selects the page from the current URL and applies page metadata.
+
+Add folders only when real code has a clear owner there. Keep page copy, data, ordering, and interactions stable during the structural migration.
