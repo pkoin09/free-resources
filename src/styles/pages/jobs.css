@@ -72,6 +72,9 @@ select {
   top: 0;
   z-index: 10;
 }
+.topbar + .sub-tabs + main [id] {
+  scroll-margin-top: 7rem;
+}
 
 .wordmark {
   display: flex;
@@ -735,9 +738,6 @@ footer > div a:hover {
   .topbar {
     grid-template-columns: 1fr auto;
   }
-  .topbar nav {
-    display: none;
-  }
   .section-heading {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -785,6 +785,42 @@ footer > div a:hover {
 @media (max-width: 700px) {
   .topbar {
     height: 70px;
+    padding-inline: 1rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .top-tabs {
+    justify-self: end;
+    gap: 0.1rem;
+    padding: 0.18rem;
+  }
+  .top-tabs a {
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.72rem;
+  }
+  .wordmark {
+    gap: 0.45rem;
+    font-size: 0.7rem;
+  }
+  .wordmark b {
+    width: 36px;
+    height: 36px;
+  }
+  .sub-tabs {
+    scrollbar-width: thin;
+    scrollbar-color: #142b2550 transparent;
+  }
+  .sub-tabs a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .job-search-field button {
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
   }
   .hero-copy {
     padding: 4.5rem 1rem 3.5rem;
@@ -813,7 +849,14 @@ footer > div a:hover {
     grid-template-columns: 1fr;
   }
   .category-card {
-    min-height: 190px;
+    min-height: 0;
+    padding: 1.2rem;
+  }
+  .category-card h3 {
+    margin-top: 1rem;
+  }
+  .category-card > p {
+    margin-bottom: 0.8rem;
   }
   .source-panel-heading,
   .local-help-heading {
@@ -821,12 +864,12 @@ footer > div a:hover {
     gap: 0.75rem;
   }
   .source-row {
-    grid-template-columns: 32px minmax(0, 1fr) 42px;
+    grid-template-columns: 32px minmax(0, 1fr) 44px;
     gap: 0.75rem;
   }
   .source-link {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .roundup-section {
     padding: 5rem 1rem;
@@ -853,6 +896,36 @@ footer > div a:hover {
 }
 
 @media (max-width: 430px) {
+  .topbar {
+    padding-inline: 0.65rem;
+    gap: 0.25rem;
+  }
+  .top-tabs {
+    gap: 0;
+  }
+  .top-tabs a {
+    padding-inline: 0.5rem;
+    font-size: 0.68rem;
+  }
+  .wordmark {
+    gap: 0.35rem;
+    font-size: 0.66rem;
+  }
+  .wordmark b {
+    width: 32px;
+    height: 32px;
+  }
+  .source-row {
+    grid-template-columns: 28px minmax(0, 1fr) 44px;
+    gap: 0.55rem;
+  }
+  .source-link {
+    width: 44px;
+    height: 44px;
+  }
+  .source-meta {
+    justify-content: flex-start;
+  }
   .roundup-item {
     grid-template-columns: 26px 1fr;
   }
