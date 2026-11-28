@@ -1,0 +1,4 @@
+dist
+pnpm-lock.yaml
+src/data/*.json
+*.md
