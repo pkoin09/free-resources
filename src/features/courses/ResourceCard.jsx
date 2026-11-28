@@ -49,4 +49,3 @@ export function ResourceCard({ item, index }) {
     </article>
   );
 }
-

@@ -33,5 +33,4 @@ const platformFor = (item) =>
           ? "Harvard Online"
           : item.institution);
 
-
 export { accessOptions, catalog, matchesAccess, platformFor, subjects };

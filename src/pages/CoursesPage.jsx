@@ -9,7 +9,13 @@ import {
   X,
 } from "lucide-react";
 import { AccessPill, ResourceCard } from "../features/courses/ResourceCard";
-import { accessOptions, catalog, matchesAccess, platformFor, subjects } from "../features/courses/catalog";
+import {
+  accessOptions,
+  catalog,
+  matchesAccess,
+  platformFor,
+  subjects,
+} from "../features/courses/catalog";
 import PageLayout from "../components/PageLayout";
 
 export default function CoursesPage() {
