@@ -15,4 +15,7 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
+  test: {
+    setupFiles: ["src/test/setup.js"],
+  },
 }));
