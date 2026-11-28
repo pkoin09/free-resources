@@ -408,11 +408,3 @@
     grid-template-columns: 28px 1fr;
   }
 }
-
-/* Toggled by the legacy DOM script until the React rewrite. */
-.job-search-field button[hidden] {
-  display: none;
-}
-.category-section.searching .category-grid {
-  display: none;
-}
