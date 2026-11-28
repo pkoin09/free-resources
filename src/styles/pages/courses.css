@@ -1,0 +1,448 @@
+/* Courses page: university collections, course index, and research notes. */
+
+.university-section,
+.explore-section {
+  padding: 7rem var(--section-gutter);
+}
+.explore-section {
+  background: var(--surface);
+}
+
+/* 01 University collections */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.portal-card {
+  min-height: 350px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: 0.2s;
+}
+.portal-card:hover {
+  background: var(--lime);
+  transform: translateY(-4px);
+}
+.portal-count {
+  font-size: 0.65rem;
+  color: var(--orange);
+  font-weight: 700;
+}
+.portal-card > div:nth-child(2) {
+  margin: auto 0;
+}
+.portal-institution {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.portal-card h3 {
+  font-size: 1.55rem;
+  line-height: 1.05;
+  margin: 0.7rem 0 1rem;
+}
+.portal-card p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #53625c;
+}
+.portal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.portal-footer svg {
+  width: 18px;
+}
+.access-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.63rem;
+}
+.access-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d18d3e;
+}
+.access-pill.open i {
+  background: #338364;
+}
+
+/* 02 Course index: filters */
+.filter-panel {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 0.65fr);
+  border: 1px solid var(--line);
+  background: white;
+}
+.search-field,
+.select-field {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.search-field {
+  padding: 0 1.5rem;
+  gap: 1rem;
+}
+.search-field > svg {
+  color: var(--orange);
+}
+.search-field input,
+.select-field select {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  color: var(--ink);
+}
+.search-field button {
+  border: 0;
+  background: none;
+}
+.search-field button svg {
+  width: 17px;
+}
+.select-field {
+  border-left: 1px solid var(--line);
+  padding: 1.4rem 2.5rem 1rem 1.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.select-field span {
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #71807b;
+}
+.select-field select {
+  appearance: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.select-field > svg {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.55rem;
+  width: 15px;
+}
+
+/* 02 Course index: results */
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.6rem 0 1rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.results-bar strong {
+  font-size: 1.05rem;
+}
+.results-bar button {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.resource-list {
+  border-top: 1px solid var(--line);
+}
+.resource-card {
+  display: grid;
+  grid-template-columns: 60px 1.4fr 0.6fr;
+  gap: 1.5rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.card-index {
+  align-self: start;
+  color: var(--orange);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.card-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #697670;
+}
+.card-meta span + span:before {
+  content: "/";
+  margin-right: 1rem;
+}
+.card-body h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  margin: 0.55rem 0;
+}
+.card-body > p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+.tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+.tags span {
+  font-size: 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: 0.3rem 0.55rem;
+}
+.card-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.card-action > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.card-action small {
+  font-size: 0.62rem;
+  color: #697670;
+}
+.card-action > a {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.card-action > a:hover {
+  background: var(--ink);
+  color: white;
+}
+.card-action svg {
+  width: 18px;
+}
+.load-more {
+  margin: 2rem auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: none;
+  border: 1px solid;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+.load-more svg {
+  width: 17px;
+}
+.empty-state {
+  text-align: center;
+  padding: 5rem;
+  border: 1px dashed var(--line);
+}
+.empty-state h3 {
+  font-size: 1.6rem;
+  margin: 1rem;
+}
+.empty-state p {
+  color: var(--ink-mid);
+}
+.empty-state button {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* 03 Research notes */
+.access-section {
+  background: var(--ink);
+  color: white;
+  padding: 7rem clamp(1rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 8rem;
+}
+.access-section h2 {
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  line-height: 0.92;
+  margin: 2rem 0;
+}
+.access-section > div > p {
+  max-width: 600px;
+  line-height: 1.7;
+  color: var(--dark-text);
+}
+.access-steps article {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 1.3rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--dark-line);
+}
+.access-steps article > span {
+  color: var(--orange-soft);
+  font-size: 0.68rem;
+}
+.access-steps h3 {
+  font-size: 1.2rem;
+}
+.access-steps p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--dark-text);
+}
+.access-steps svg {
+  width: 18px;
+  color: var(--lime);
+}
+
+@media (max-width: 980px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .access-section {
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .university-section,
+  .explore-section {
+    padding: 5rem 1rem;
+  }
+  .access-section h2 {
+    font-size: 3.5rem;
+  }
+
+  /* Collections become a compact list on phones. */
+  .portal-grid {
+    grid-template-columns: 1fr;
+    border-left: 0;
+  }
+  .portal-card {
+    min-height: 0;
+    padding: 1.1rem 0;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.45rem 0.8rem;
+    align-items: start;
+    border-right: 0;
+    transform: none;
+  }
+  .portal-card:hover {
+    transform: none;
+  }
+  .portal-card:active {
+    background: var(--lime);
+  }
+  .portal-count {
+    grid-column: 1;
+    grid-row: 1/3;
+    padding-top: 0.15rem;
+  }
+  .portal-card > div:nth-child(2) {
+    grid-column: 2;
+    margin: 0;
+  }
+  .portal-institution {
+    display: block;
+    font-size: 0.56rem;
+    line-height: 1.3;
+  }
+  .portal-card h3 {
+    font-size: 1.2rem;
+    line-height: 1.08;
+    margin: 0.35rem 0 0;
+    letter-spacing: -0.045em;
+  }
+  .portal-card p {
+    display: none;
+  }
+  .portal-footer {
+    grid-column: 2;
+    display: flex;
+    margin-top: 0.15rem;
+  }
+  .portal-footer svg {
+    width: 16px;
+  }
+
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+  .select-field {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    min-height: 64px;
+  }
+  .search-field button {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    display: grid;
+    place-items: center;
+  }
+  .resource-card {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .card-body,
+  .card-action {
+    min-width: 0;
+  }
+  .card-meta {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.7rem;
+    line-height: 1.45;
+  }
+  .card-meta span + span:before {
+    margin-right: 0.7rem;
+  }
+  .card-action {
+    grid-column: 2;
+  }
+  .access-section {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 5rem 1rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .filter-panel {
+    margin-inline: -1rem;
+    border-inline: 0;
+  }
+  .resource-card {
+    grid-template-columns: 26px 1fr;
+  }
+  .card-action {
+    grid-column: 1/-1;
+    padding-left: 42px;
+  }
+  .card-meta span:last-child {
+    display: none;
+  }
+  .access-steps article {
+    grid-template-columns: 28px 1fr;
+  }
+  .access-steps svg {
+    display: none;
+  }
+}

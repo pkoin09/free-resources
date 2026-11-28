@@ -1,31 +1,30 @@
+import Wordmark from "./Wordmark";
+import { hrefTo } from "./siteLinks";
+
+const footerLinks = {
+  home: [
+    ["courses", "Courses"],
+    ["jobs", "Jobs"],
+  ],
+  courses: [["jobs", "South Bay Job Guide"]],
+  jobs: [
+    ["home", "Free University Resources"],
+    ["#guide", "Work guide"],
+    ["#about", "Before you apply"],
+  ],
+};
+
 export default function SiteFooter({ page, description }) {
-  const links =
-    page === "home"
-      ? [
-          ["./courses/", "Courses"],
-          ["./jobs/", "Jobs"],
-        ]
-      : page === "courses"
-        ? [["../jobs/", "South Bay Job Guide"]]
-        : [
-            ["../", "Free University Resources"],
-            ["#guide", "Work guide"],
-            ["#about", "Before you apply"],
-          ];
   return (
     <footer>
-      <a className="wordmark inverted" href={page === "home" ? "./" : "../"}>
-        <b>FR</b>
-        <span>
-          Free
-          <br />
-          Resources
-        </span>
-      </a>
+      <Wordmark page={page} inverted />
       <p>{description}</p>
       <div>
-        {links.map(([href, label]) => (
-          <a href={href} key={href}>
+        {footerLinks[page].map(([target, label]) => (
+          <a
+            href={target.startsWith("#") ? target : hrefTo(page, target)}
+            key={target}
+          >
             {label}
           </a>
         ))}

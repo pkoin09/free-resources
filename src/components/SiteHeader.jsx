@@ -1,31 +1,20 @@
-const navigation = [
-  ["home", "Home"],
-  ["courses", "Courses"],
-  ["jobs", "Jobs"],
-];
+import Wordmark from "./Wordmark";
+import { hrefTo, sitePages } from "./siteLinks";
+
+const sectionNavLabels = {
+  courses: "Course sections",
+  jobs: "Job guide sections",
+};
 
 export default function SiteHeader({ page, sectionLinks = [] }) {
-  const links =
-    page === "home"
-      ? ["./", "./courses/", "./jobs/"]
-      : page === "courses"
-        ? ["../", "./", "../jobs/"]
-        : ["../", "../courses/", "./"];
   return (
     <>
-      <header className={`topbar${page === "home" ? " home-topbar" : ""}`}>
-        <a className="wordmark" href={links[0]}>
-          <b>FR</b>
-          <span>
-            Free
-            <br />
-            Resources
-          </span>
-        </a>
+      <header className="topbar">
+        <Wordmark page={page} />
         <nav className="top-tabs" aria-label="Main navigation">
-          {navigation.map(([key, label], index) => (
+          {sitePages.map(({ key, label }) => (
             <a
-              href={links[index]}
+              href={hrefTo(page, key)}
               aria-current={page === key ? "page" : undefined}
               key={key}
             >
@@ -35,10 +24,7 @@ export default function SiteHeader({ page, sectionLinks = [] }) {
         </nav>
       </header>
       {sectionLinks.length > 0 && (
-        <nav
-          className="sub-tabs"
-          aria-label={`${page === "courses" ? "Course" : "Job guide"} sections`}
-        >
+        <nav className="sub-tabs" aria-label={sectionNavLabels[page]}>
           {sectionLinks.map(([label, href]) => (
             <a href={href} key={href}>
               {label}

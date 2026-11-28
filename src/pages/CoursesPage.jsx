@@ -17,6 +17,7 @@ import {
   subjects,
 } from "../features/courses/catalog";
 import PageLayout from "../components/PageLayout";
+import "../styles/pages/courses.css";
 
 export default function CoursesPage() {
   const [query, setQuery] = useState("");

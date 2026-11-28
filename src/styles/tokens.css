@@ -1,13 +1,26 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap");
 
+/* Design tokens shared by every page. */
 :root {
-  font-family: "DM Sans", sans-serif;
-  color: #142b25;
-  background: #f4f1e9;
   --ink: #142b25;
+  --ink-light: #50615b;
+  --ink-mid: #5b6863;
   --paper: #f4f1e9;
+  --surface: #fffdf8;
   --orange: #ed6338;
+  --orange-soft: #f38a66;
   --lime: #dce96f;
   --mint: #c8ddd2;
   --line: #142b2528;
+  --dark-line: #ffffff30;
+  --dark-text: #b7c3bf;
+  --footer: #0d1e1a;
+
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --section-gutter: clamp(1rem, 6vw, 6rem);
+  --tap: 44px;
+
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
