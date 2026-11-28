@@ -4,7 +4,7 @@ A styled, accessible, and easy-to-share directory of free learning from official
 
 ## Run locally
 
-You need Node.js 20 or later.
+You need Node.js 22 or later (matches the deploy workflow) and pnpm.
 
 ```bash
 pnpm install
@@ -49,26 +49,40 @@ Directory code and original copy may be reused under the MIT License. University
 ## Project map
 
 ```text
+index.html, courses/index.html, jobs/index.html   One HTML entry per page
 src/
-  app/App.jsx                 Page selection and page metadata
-  components/                 Shared header, footer, and page layout
+  entries/                    One tiny script per page (mounts that page)
+  app/renderPage.jsx          Shared React mount; loads tokens and global styles
+  components/                 Site header, footer, wordmark, page layout, links
+  pages/                      Home, Courses, and Jobs page assembly and state
+  features/courses/           Catalog filtering and course UI components
+  features/jobs/              Job categories, search-URL builder, jobs UI
   data/courses.json           University and course catalog
-  features/courses/           Catalog logic and course card components
-  features/jobs/              Job search behavior
-  pages/                      Home, Courses, and Jobs page assembly
-  styles/                     Tokens, shared rules, and page styles
-    tokens.css               Colors and typography tokens
-    global.css               Shared rules and existing Home/Courses styles
-    pages/jobs.css           Jobs page styles
+  styles/
+    tokens.css                Colors, spacing, and typography tokens
+    global.css                Base, accessibility, header/footer, shared sections
+    pages/                    home.css, courses.css, jobs.css (page-only rules)
+  test/setup.js               Test matchers
 ```
 
 ## Project ownership
 
-- `src/pages/` assembles each page and its sections.
-- `src/components/` contains UI shared across pages, including the site header, footer, and page layout.
-- `src/features/<name>/` owns a page domain's components, data, and behavior.
-- `src/styles/` owns shared design foundations and page-specific styles.
-- `src/data/` contains site-wide data shared by multiple domains; domain-specific data belongs in its feature folder.
-- `src/app/` selects the page from the current URL and applies page metadata.
+- `src/entries/` holds one file per HTML page; it only calls `renderPage` with that page.
+- `src/pages/` assembles each page, its copy, and its state.
+- `src/components/` contains UI shared across pages, including the header, footer, and page layout.
+- `src/features/<name>/` owns a page domain's components, data, and logic. Keep logic in plain functions (e.g. `filterCourses`, `buildJobSearches`) so it can be tested without the UI.
+- `src/styles/global.css` holds rules used by more than one page; anything used by one page goes in `styles/pages/<page>.css`, imported by that page.
+- Colors and repeated values go in `tokens.css` as custom properties.
 
-Add folders only when real code has a clear owner there. Keep page copy, data, ordering, and interactions stable during the structural migration.
+Add folders only when real code has a clear owner there.
+
+## Code style and checks
+
+```bash
+pnpm format   # Prettier
+pnpm lint     # ESLint (React hooks rules)
+pnpm test     # Vitest unit and page interaction tests
+pnpm check    # all of the above plus a production build
+```
+
+The deploy workflow runs lint and tests before building.
