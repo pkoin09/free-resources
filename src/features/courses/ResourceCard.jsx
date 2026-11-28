@@ -1,20 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
+import AccessPill from "./AccessPill";
 import { platformFor } from "./catalog";
 
-// 01 university collections access pill
-export function AccessPill({ access }) {
-  return (
-    <span
-      className={`access-pill ${access === "Completely free" ? "open" : ""}`}
-    >
-      <i />
-      {access}
-    </span>
-  );
-}
-
-// 02 course index resource card
-export function ResourceCard({ item, index }) {
+// One row in the course index.
+export default function ResourceCard({ item, index }) {
   return (
     <article className="resource-card">
       <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
@@ -40,7 +29,7 @@ export function ResourceCard({ item, index }) {
         <a
           href={item.url}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label={`Open ${item.name}`}
         >
           <ArrowUpRight />

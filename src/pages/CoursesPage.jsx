@@ -1,59 +1,57 @@
-import { useMemo, useState } from "react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  BookOpen,
-  Check,
-  ChevronDown,
-  Search,
-  X,
-} from "lucide-react";
-import { AccessPill, ResourceCard } from "../features/courses/ResourceCard";
-import {
-  accessOptions,
-  catalog,
-  matchesAccess,
-  platformFor,
-  subjects,
-} from "../features/courses/catalog";
+import { useState } from "react";
+import { ArrowRight, BookOpen, Check } from "lucide-react";
 import PageLayout from "../components/PageLayout";
+import CourseFilters from "../features/courses/CourseFilters";
+import PortalCard from "../features/courses/PortalCard";
+import ResourceCard from "../features/courses/ResourceCard";
+import {
+  courses,
+  defaultFilters,
+  filterCourses,
+  hasActiveFilters,
+  portals,
+  RESULT_LIMIT,
+} from "../features/courses/catalog";
 import "../styles/pages/courses.css";
 
+const accessNotes = [
+  [
+    "Completely free",
+    "Materials are open at no cost. Usually no formal certificate is included.",
+  ],
+  [
+    "Free to learn or audit",
+    "Core lessons are free; graded work or a verified credential may cost extra.",
+  ],
+  [
+    "Genuine university learning",
+    "Many listings publish lectures, syllabi, assignments, and exams from courses taught to enrolled students. Others are university-created courses designed specifically for public learners.",
+  ],
+  [
+    "Access is not enrollment",
+    "Studying the material does not make you an enrolled student or provide academic credit, instructor support, or an equivalent credential unless the source explicitly says so.",
+  ],
+  [
+    "Verified at the source",
+    "Each listing links to an official source where current access terms can be confirmed.",
+  ],
+];
+
 export default function CoursesPage() {
-  const [query, setQuery] = useState("");
-  const [subject, setSubject] = useState("All");
-  const [platform, setPlatform] = useState("All platforms");
-  const [access, setAccess] = useState("All access");
+  const [filters, setFilters] = useState(defaultFilters);
   const [showAll, setShowAll] = useState(false);
-  const portals = catalog.filter((item) => item.kind === "portal");
-  const courses = catalog.filter((item) => item.kind === "course");
-  const platforms = useMemo(
-    () => [
-      "All platforms",
-      ...Array.from(new Set(courses.map(platformFor))).sort(),
-    ],
-    [courses],
-  );
-  const results = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return courses.filter(
-      (item) =>
-        (!needle ||
-          `${item.name} ${item.institution} ${platformFor(item)} ${item.description} ${item.subjects.join(" ")}`
-            .toLowerCase()
-            .includes(needle)) &&
-        (subject === "All" || item.subjects.includes(subject)) &&
-        (platform === "All platforms" || platformFor(item) === platform) &&
-        matchesAccess(item, access),
-    );
-  }, [query, subject, platform, access]);
-  const clear = () => {
-    setQuery("");
-    setSubject("All");
-    setPlatform("All platforms");
-    setAccess("All access");
+  const results = filterCourses(courses, filters);
+  const visible = showAll ? results : results.slice(0, RESULT_LIMIT);
+
+  const updateFilters = (patch) => {
+    setFilters((current) => ({ ...current, ...patch }));
+    if ("query" in patch) setShowAll(false);
+  };
+  const resetFilters = () => {
+    setFilters(defaultFilters);
     setShowAll(false);
   };
+
   return (
     <PageLayout
       page="courses"
@@ -66,7 +64,7 @@ export default function CoursesPage() {
       footerDescription="A research directory of publicly accessible university learning."
     >
       <main id="top">
-        {/* 01 university collections */}
+        {/* 01 University collections */}
         <section className="university-section" id="universities">
           <div className="section-label">01 / University collections</div>
           <div className="section-heading">
@@ -81,35 +79,14 @@ export default function CoursesPage() {
               resources.
             </p>
           </div>
-
-          {/* university collections grid */}
           <div className="portal-grid">
             {portals.map((item, index) => (
-              <a
-                className="portal-card"
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                key={item.id}
-              >
-                <span className="portal-count">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <span className="portal-institution">{item.institution}</span>
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                </div>
-                <div className="portal-footer">
-                  <AccessPill access={item.access} />
-                  <ArrowUpRight />
-                </div>
-              </a>
+              <PortalCard item={item} index={index} key={item.id} />
             ))}
           </div>
         </section>
 
-        {/* 02 course index */}
+        {/* 02 Course index */}
         <section className="explore-section" id="explore">
           <div className="section-label">02 / Course index</div>
           <div className="section-heading">
@@ -123,90 +100,27 @@ export default function CoursesPage() {
               learning platform, and access type.
             </p>
           </div>
-
-          {/* course index filters */}
-          <div className="filter-panel">
-            <label className="search-field">
-              <Search />
-              <span className="sr-only">Search courses</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setShowAll(false);
-                }}
-                placeholder="Try psychology, climate, finance…"
-              />
-              {query && (
-                <button onClick={() => setQuery("")} aria-label="Clear search">
-                  <X />
-                </button>
-              )}
-            </label>
-            <label className="select-field">
-              <span>Subject</span>
-              <select
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-              >
-                {subjects.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-              <ChevronDown />
-            </label>
-            <label className="select-field">
-              <span>Platform</span>
-              <select
-                value={platform}
-                onChange={(e) => setPlatform(e.target.value)}
-              >
-                {platforms.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-              <ChevronDown />
-            </label>
-            <label className="select-field">
-              <span>Access</span>
-              <select
-                value={access}
-                onChange={(e) => setAccess(e.target.value)}
-              >
-                {accessOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-              <ChevronDown />
-            </label>
-          </div>
-
-          {/* course index results bar */}
+          <CourseFilters filters={filters} onChange={updateFilters} />
           <div className="results-bar">
-            <span>
+            <span aria-live="polite">
               <strong>{results.length}</strong> courses listed
             </span>
-            {(query ||
-              subject !== "All" ||
-              platform !== "All platforms" ||
-              access !== "All access") && (
-              <button onClick={clear}>Clear filters</button>
+            {hasActiveFilters(filters) && (
+              <button type="button" onClick={resetFilters}>
+                Clear filters
+              </button>
             )}
           </div>
-
-          {/* course index results list */}
           {results.length ? (
             <>
               <div className="resource-list">
-                {(showAll ? results : results.slice(0, 6)).map(
-                  (item, index) => (
-                    <ResourceCard item={item} index={index} key={item.id} />
-                  ),
-                )}
+                {visible.map((item, index) => (
+                  <ResourceCard item={item} index={index} key={item.id} />
+                ))}
               </div>
-              {results.length > 6 && (
+              {results.length > RESULT_LIMIT && (
                 <button
+                  type="button"
                   className="load-more"
                   onClick={() => setShowAll(!showAll)}
                 >
@@ -220,12 +134,14 @@ export default function CoursesPage() {
               <BookOpen />
               <h3>Nothing matched.</h3>
               <p>Try a broader topic or reset the filters.</p>
-              <button onClick={clear}>Reset filters</button>
+              <button type="button" onClick={resetFilters}>
+                Reset filters
+              </button>
             </div>
           )}
         </section>
 
-        {/* 03 research notes */}
+        {/* 03 Research notes */}
         <section className="access-section" id="about">
           <div>
             <div className="section-label light">03 / Research notes</div>
@@ -241,30 +157,9 @@ export default function CoursesPage() {
             </p>
           </div>
           <div className="access-steps">
-            {[
-              [
-                "Completely free",
-                "Materials are open at no cost. Usually no formal certificate is included.",
-              ],
-              [
-                "Free to learn or audit",
-                "Core lessons are free; graded work or a verified credential may cost extra.",
-              ],
-              [
-                "Genuine university learning",
-                "Many listings publish lectures, syllabi, assignments, and exams from courses taught to enrolled students. Others are university-created courses designed specifically for public learners.",
-              ],
-              [
-                "Access is not enrollment",
-                "Studying the material does not make you an enrolled student or provide academic credit, instructor support, or an equivalent credential unless the source explicitly says so.",
-              ],
-              [
-                "Verified at the source",
-                "Each listing links to an official source where current access terms can be confirmed.",
-              ],
-            ].map(([title, copy], index) => (
+            {accessNotes.map(([title, copy], index) => (
               <article key={title}>
-                <span>0{index + 1}</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
                 <div>
                   <h3>{title}</h3>
                   <p>{copy}</p>
