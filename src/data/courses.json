@@ -114,7 +114,7 @@
       "institution": "Carnegie Mellon University",
       "name": "Open Learning Initiative",
       "description": "Evidence-based courseware with interactive practice in STEM, languages, social sciences, and more.",
-      "url": "https://oli.cmu.edu/courses/independent-learner-courses/",
+      "url": "https://oli.cmu.edu/independent-learner-courses/",
       "subjects": [
         "Computer Science",
         "Education",
@@ -207,7 +207,7 @@
       "institution": "Yale University",
       "name": "Introduction to Psychology",
       "description": "Explore thought and behavior through perception, learning, memory, emotion, development, and social psychology.",
-      "url": "https://oyc.yale.edu/psychology/psyc-110",
+      "url": "https://oyc.yale.edu/introduction-psychology/psyc-110",
       "subjects": [
         "Health & Medicine",
         "Social Sciences"
@@ -222,7 +222,7 @@
       "institution": "Yale University",
       "name": "Financial Markets",
       "description": "An overview of risk, insurance, banking, behavioral finance, and the institutions that shape modern markets.",
-      "url": "https://oyc.yale.edu/economics/econ-252-11",
+      "url": "https://oyc.yale.edu/economics/econ-252",
       "subjects": [
         "Business",
         "Social Sciences"
