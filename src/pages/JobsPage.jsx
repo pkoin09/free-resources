@@ -56,6 +56,13 @@ export default function JobsPage() {
   const selectCategory = (key) => {
     setTerm("");
     setCategoryKey(key);
+    // On phones the list sits below all six cards. If its heading is off
+    // screen, bring it into view so the tap visibly does something.
+    // (CSS handles smooth scrolling and reduced motion.)
+    const panel = document.getElementById("category-results");
+    const headingVisible =
+      panel && panel.getBoundingClientRect().top < window.innerHeight - 120;
+    if (panel && !headingVisible) panel.scrollIntoView({ block: "start" });
   };
   const clearSearch = () => {
     setTerm("");
