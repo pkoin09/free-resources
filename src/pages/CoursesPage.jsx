@@ -9,11 +9,13 @@ import {
   coursesReviewedOn,
   defaultFilters,
   filterCourses,
+  filterOptions,
   hasActiveFilters,
   portals,
   RESULT_LIMIT,
 } from "../features/courses/catalog";
 import { formatMonthYear } from "../lib/dates";
+import { useSearchParamsState } from "../lib/useSearchParamsState";
 import "../styles/pages/courses.css";
 
 const accessNotes = [
@@ -40,13 +42,17 @@ const accessNotes = [
 ];
 
 export default function CoursesPage() {
-  const [filters, setFilters] = useState(defaultFilters);
+  // Filters live in the URL so a filtered view can be shared or bookmarked.
+  const [filters, setFilters] = useSearchParamsState(
+    defaultFilters,
+    filterOptions,
+  );
   const [showAll, setShowAll] = useState(false);
   const results = filterCourses(courses, filters);
   const visible = showAll ? results : results.slice(0, RESULT_LIMIT);
 
   const updateFilters = (patch) => {
-    setFilters((current) => ({ ...current, ...patch }));
+    setFilters(patch);
     if ("query" in patch) setShowAll(false);
   };
   const resetFilters = () => {

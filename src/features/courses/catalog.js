@@ -69,3 +69,10 @@ export const accessOptions = [
   "Completely free",
   "Free learning / audit",
 ];
+
+/** Valid values per filter, used to ignore unknown values in a shared URL. */
+export const filterOptions = {
+  subject: subjectOptions,
+  platform: platformOptions,
+  access: accessOptions,
+};

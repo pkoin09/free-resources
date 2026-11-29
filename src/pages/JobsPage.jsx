@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import PageLayout from "../components/PageLayout";
 import CategoryGrid from "../features/jobs/CategoryGrid";
 import JobSearchControls from "../features/jobs/JobSearchControls";
@@ -6,16 +6,33 @@ import LocalSupport from "../features/jobs/LocalSupport";
 import SourcePanel from "../features/jobs/SourcePanel";
 import jobData from "../data/jobs.json";
 import {
+  areaOptions,
   buildJobSearches,
   DEFAULT_AREA,
   DEFAULT_DAYS,
+  postedWithinOptions,
   searchResultsIntro,
 } from "../features/jobs/jobSearch";
 import { formatMonthYear } from "../lib/dates";
+import { useSearchParamsState } from "../lib/useSearchParamsState";
 import "../styles/pages/jobs.css";
 
 const { categories } = jobData;
 const reviewedNote = `Reviewed ${formatMonthYear(jobData.reviewedOn)}`;
+
+// URL parameters (?path=full-time or ?q=cook&area=Oakland%2C+CA&days=1), so
+// a path or search can be shared. Unknown values fall back to the defaults.
+const defaultSearch = {
+  path: categories[0].key,
+  q: "",
+  area: DEFAULT_AREA,
+  days: DEFAULT_DAYS,
+};
+const allowedSearch = {
+  path: categories.map((category) => category.key),
+  area: areaOptions.map((option) => option.value),
+  days: postedWithinOptions.map((option) => option.value),
+};
 
 const applyingSteps = [
   [
@@ -37,10 +54,11 @@ const applyingSteps = [
 ];
 
 export default function JobsPage() {
-  const [categoryKey, setCategoryKey] = useState(categories[0].key);
-  const [term, setTerm] = useState("");
-  const [area, setArea] = useState(DEFAULT_AREA);
-  const [days, setDays] = useState(DEFAULT_DAYS);
+  const [search, setSearch] = useSearchParamsState(
+    defaultSearch,
+    allowedSearch,
+  );
+  const { path: categoryKey, q: term, area, days } = search;
   const searchInput = useRef(null);
 
   const keyword = term.trim();
@@ -60,8 +78,7 @@ export default function JobsPage() {
       };
 
   const selectCategory = (key) => {
-    setTerm("");
-    setCategoryKey(key);
+    setSearch({ q: "", path: key });
     // On phones the list sits below all six cards. If its heading is off
     // screen, bring it into view so the tap visibly does something.
     // (CSS handles smooth scrolling and reduced motion.)
@@ -71,7 +88,7 @@ export default function JobsPage() {
     if (panel && !headingVisible) panel.scrollIntoView({ block: "start" });
   };
   const clearSearch = () => {
-    setTerm("");
+    setSearch({ q: "" });
     searchInput.current?.focus();
   };
 
@@ -108,9 +125,9 @@ export default function JobsPage() {
             term={term}
             area={area}
             days={days}
-            onTermChange={setTerm}
-            onAreaChange={setArea}
-            onDaysChange={setDays}
+            onTermChange={(q) => setSearch({ q })}
+            onAreaChange={(value) => setSearch({ area: value })}
+            onDaysChange={(value) => setSearch({ days: value })}
             onClear={clearSearch}
             inputRef={searchInput}
           />

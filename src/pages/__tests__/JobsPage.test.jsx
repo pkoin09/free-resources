@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import JobsPage from "../JobsPage";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 const sourceTitle = () =>
   screen.getByRole("heading", { level: 3, name: /·|Search for/ });
@@ -75,5 +78,44 @@ describe("JobsPage", () => {
     expect(
       screen.queryByRole("button", { name: "Clear job search" }),
     ).toBeNull();
+  });
+
+  it("opens the path or search given in the URL and keeps the URL in sync", async () => {
+    window.history.replaceState(null, "", "/jobs/?path=skilled-trade");
+    render(<JobsPage />);
+    expect(sourceTitle()).toHaveTextContent(
+      "Skilled / Trade · 10 starting points",
+    );
+
+    await userEvent.type(screen.getByRole("searchbox"), "cook");
+    await userEvent.selectOptions(
+      screen.getByLabelText("Search area"),
+      "Oakland, CA",
+    );
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get("q")).toBe("cook");
+    expect(params.get("area")).toBe("Oakland, CA");
+    expect(params.has("days")).toBe(false); // defaults stay out of the URL
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Clear job search" }),
+    );
+    expect(window.location.search).toBe(
+      "?path=skilled-trade&area=Oakland%2C+CA",
+    );
+  });
+
+  it("ignores unknown URL values", () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/jobs/?path=nope&days=999&area=Mars",
+    );
+    render(<JobsPage />);
+    expect(sourceTitle()).toHaveTextContent("Work now · 10 starting points");
+    expect(screen.getByLabelText("Posted date")).toHaveValue("7");
+    expect(screen.getByLabelText("Search area")).toHaveValue(
+      "San Francisco Bay Area",
+    );
   });
 });

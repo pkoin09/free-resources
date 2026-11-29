@@ -5,7 +5,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { courses } from "../../features/courses/catalog";
 import CoursesPage from "../CoursesPage";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 const count = () =>
   Number(document.querySelector(".results-bar strong").textContent);
@@ -40,5 +43,28 @@ describe("CoursesPage", () => {
     expect(count()).toBe(courses.length);
     expect(screen.getByLabelText("Access")).toHaveValue("All access");
     expect(screen.getByRole("searchbox")).toHaveValue("");
+  });
+
+  it("applies filters from the URL and writes changes back", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/courses/?access=Completely+free&subject=Bogus",
+    );
+    render(<CoursesPage />);
+    expect(screen.getByLabelText("Access")).toHaveValue("Completely free");
+    expect(screen.getByLabelText("Subject")).toHaveValue("All");
+    expect(count()).toBeLessThan(courses.length);
+
+    await userEvent.selectOptions(screen.getByLabelText("Subject"), "Math");
+    expect(new URLSearchParams(window.location.search).get("subject")).toBe(
+      "Math",
+    );
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Clear filters" }),
+    );
+    expect(window.location.search).toBe("");
+    expect(count()).toBe(courses.length);
   });
 });
