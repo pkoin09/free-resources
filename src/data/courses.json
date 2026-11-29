@@ -1,260 +1,690 @@
-[
-  {
-    "id": "mit-ocw", "kind": "portal", "institution": "MIT", "name": "MIT OpenCourseWare",
-    "description": "Thousands of course sites with notes, assignments, exams, and many full lecture series across MIT's curriculum.",
-    "url": "https://ocw.mit.edu/", "subjects": ["Arts & Humanities", "Business", "Computer Science", "Education", "Engineering", "Health & Medicine", "Math", "Science", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Self-paced materials", "featured": true
-  },
-  {
-    "id": "harvard-free", "kind": "portal", "institution": "Harvard University", "name": "Harvard Free Courses",
-    "description": "A filtered catalog of Harvard courses that can be studied online for free, from literature and religion to health and data science.",
-    "url": "https://pll.harvard.edu/catalog/free", "subjects": ["Arts & Humanities", "Business", "Computer Science", "Education", "Health & Medicine", "Math", "Science", "Social Sciences"],
-    "access": "Free learning", "certificate": "Certificate may cost extra", "format": "Courses", "featured": true
-  },
-  {
-    "id": "stanford-everyone", "kind": "portal", "institution": "Stanford University", "name": "Stanford for Everyone",
-    "description": "Stanford's public gateway to online learning, community programs, and selected free learning opportunities.",
-    "url": "https://www.stanford.edu/academics/everyone/", "subjects": ["Arts & Humanities", "Business", "Computer Science", "Education", "Health & Medicine", "Math", "Science", "Social Sciences"],
-    "access": "Mixed catalog", "certificate": "Varies by offering", "format": "Courses & programs", "featured": true
-  },
-  {
-    "id": "openlearn", "kind": "portal", "institution": "The Open University", "name": "OpenLearn",
-    "description": "Hundreds of free courses in nine subject areas, from short introductions to longer, badged learning experiences.",
-    "url": "https://www.open.edu/openlearn/free-courses", "subjects": ["Arts & Humanities", "Business", "Computer Science", "Education", "Health & Medicine", "Math", "Science", "Social Sciences"],
-    "access": "Completely free", "certificate": "Free statement; some free badges", "format": "Self-paced courses", "featured": true
-  },
-  {
-    "id": "yale-open", "kind": "portal", "institution": "Yale University", "name": "Open Yale Courses",
-    "description": "Complete lecture courses with syllabi, readings, transcripts, exams, and downloadable video or audio.",
-    "url": "https://oyc.yale.edu/courses", "subjects": ["Arts & Humanities", "Math", "Science", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Lecture courses", "featured": true
-  },
-  {
-    "id": "cmu-oli", "kind": "portal", "institution": "Carnegie Mellon University", "name": "Open Learning Initiative",
-    "description": "Evidence-based courseware with interactive practice in STEM, languages, social sciences, and more.",
-    "url": "https://oli.cmu.edu/courses/independent-learner-courses/", "subjects": ["Computer Science", "Education", "Health & Medicine", "Languages", "Math", "Science", "Social Sciences"],
-    "access": "Free & low-cost options", "certificate": "Generally no certificate", "format": "Interactive courses", "featured": true
-  },
-  {
-    "id": "berkeley-moocs", "kind": "portal", "institution": "UC Berkeley", "name": "Berkeley Online Learning",
-    "description": "Noncredit Berkeley courses on edX and Coursera, with many offerings available to audit at no charge.",
-    "url": "https://rtl.berkeley.edu/services-programs/edx-and-coursera", "subjects": ["Business", "Computer Science", "Education", "Engineering", "Health & Medicine", "Science", "Social Sciences"],
-    "access": "Free to audit", "certificate": "Certificate costs extra", "format": "Platform courses", "featured": false
-  },
-  {
-    "id": "michigan-online", "kind": "portal", "institution": "University of Michigan", "name": "Michigan Online",
-    "description": "A broad catalog of open online courses and short public Teach-Outs, with access terms clearly shown per offering.",
-    "url": "https://online.umich.edu/catalog/", "subjects": ["Arts & Humanities", "Business", "Computer Science", "Education", "Health & Medicine", "Science", "Social Sciences"],
-    "access": "Free & paid options", "certificate": "Varies by offering", "format": "Courses & Teach-Outs", "featured": false
-  },
-  {
-    "id": "mit-justice", "kind": "course", "institution": "MIT", "name": "Justice",
-    "description": "An introduction to political philosophy through debates about equality, rights, property, and the role of government.",
-    "url": "https://ocw.mit.edu/courses/24-04j-justice-spring-2012/", "subjects": ["Arts & Humanities", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Full course materials"
-  },
-  {
-    "id": "mit-physics", "kind": "course", "institution": "MIT", "name": "Classical Mechanics",
-    "description": "A foundational physics course covering motion, forces, energy, momentum, and rotational dynamics.",
-    "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/", "subjects": ["Science", "Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video & problem sets"
-  },
-  {
-    "id": "yale-psych", "kind": "course", "institution": "Yale University", "name": "Introduction to Psychology",
-    "description": "Explore thought and behavior through perception, learning, memory, emotion, development, and social psychology.",
-    "url": "https://oyc.yale.edu/psychology/psyc-110", "subjects": ["Health & Medicine", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video lectures"
-  },
-  {
-    "id": "yale-finance", "kind": "course", "institution": "Yale University", "name": "Financial Markets",
-    "description": "An overview of risk, insurance, banking, behavioral finance, and the institutions that shape modern markets.",
-    "url": "https://oyc.yale.edu/economics/econ-252-11", "subjects": ["Business", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video lectures"
-  },
-  {
-    "id": "ou-climate", "kind": "course", "institution": "The Open University", "name": "Climate change: transitions to sustainability",
-    "description": "Study the social and technological transitions needed to respond to climate change and build a sustainable future.",
-    "url": "https://www.open.edu/openlearn/nature-environment/climate-change-transitions-sustainability/content-section-overview", "subjects": ["Science", "Social Sciences"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Self-paced course"
-  },
-  {
-    "id": "harvard-literature", "kind": "course", "institution": "Harvard University", "name": "Masterpieces of World Literature",
-    "description": "Read major works across cultures and examine how literature travels between languages, places, and eras.",
-    "url": "https://pll.harvard.edu/course/masterpieces-world-literature", "subjects": ["Arts & Humanities", "Languages"],
-    "access": "Free learning", "certificate": "Verified certificate costs extra", "format": "Online course"
-  },
-  {
-    "id": "harvard-health", "kind": "course", "institution": "Harvard University", "name": "The Health Effects of Climate Change",
-    "description": "Learn how climate change affects human health and what communities can do to reduce those effects.",
-    "url": "https://pll.harvard.edu/course/health-effects-climate-change", "subjects": ["Health & Medicine", "Science"],
-    "access": "Free learning", "certificate": "Verified certificate costs extra", "format": "Online course"
-  },
-  {
-    "id": "mit-entrepreneurship", "kind": "course", "institution": "MIT", "name": "Entrepreneurial Marketing",
-    "description": "Practical frameworks for customer discovery, market segmentation, positioning, and go-to-market strategy.",
-    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/", "subjects": ["Business"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Course materials"
-  },
-  {
-    "id": "mit-python", "kind": "course", "institution": "MIT", "name": "Introduction to Computer Science and Programming in Python",
-    "description": "Learn the foundations of computation and build practical programming skills in Python, with no prior coding experience required.",
-    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/", "subjects": ["Computer Science"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, notes & assignments"
-  },
-  {
-    "id": "mit-algorithms", "kind": "course", "institution": "MIT", "name": "Introduction to Algorithms",
-    "description": "Study data structures, algorithmic paradigms, performance analysis, and mathematical models for computational problems.",
-    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "subjects": ["Computer Science", "Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, problems & exams"
-  },
-  {
-    "id": "mit-circuits", "kind": "course", "institution": "MIT", "name": "Circuits and Electronics",
-    "description": "Build a foundation in circuit models, digital logic, amplifiers, energy storage, and electronic system design.",
-    "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/", "subjects": ["Engineering", "Computer Science"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, problems & exams"
-  },
-  {
-    "id": "mit-dynamics", "kind": "course", "institution": "MIT", "name": "Engineering Dynamics",
-    "description": "Explore motion, forces, angular momentum, rigid-body rotation, Lagrange equations, and mechanical vibration.",
-    "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/", "subjects": ["Engineering", "Science", "Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video & problem sets"
-  },
-  {
-    "id": "ou-open-education", "kind": "course", "institution": "The Open University", "name": "Open Education",
-    "description": "Examine how openness, technology, licensing, and new models of participation are reshaping education.",
-    "url": "https://www.open.edu/openlearn/education-development/open-education/content-section-0", "subjects": ["Education"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-teaching-online", "kind": "course", "institution": "The Open University", "name": "Take Your Teaching Online",
-    "description": "Learn how to plan, support, and deliver effective online learning for students in education or workplace training.",
-    "url": "https://www.open.edu/openlearn/education-development/education/take-your-teaching-online/content-section-overview", "subjects": ["Education"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-spanish", "kind": "course", "institution": "The Open University", "name": "Getting Started with Spanish 1",
-    "description": "Develop beginner Spanish pronunciation and everyday communication through guided activities and cultural context.",
-    "url": "https://www.open.edu/openlearn/languages/getting-started-spanish-1", "subjects": ["Languages"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Interactive course"
-  },
-  {
-    "id": "ou-french", "kind": "course", "institution": "The Open University", "name": "Get Ready for Beginners’ French",
-    "description": "Try practical French while exploring the language, its cultures, and the habits that help new language learners succeed.",
-    "url": "https://www.open.edu/openlearn/languages/get-ready-beginners-french/content-section-overview", "subjects": ["Languages"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Interactive course"
-  },
-  {
-    "id": "mit-linear-algebra", "kind": "course", "institution": "MIT", "name": "Linear Algebra",
-    "description": "Understand matrices, vector spaces, determinants, eigenvalues, and the linear algebra used across science and engineering.",
-    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", "subjects": ["Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, problems & exams"
-  },
-  {
-    "id": "mit-calculus", "kind": "course", "institution": "MIT", "name": "Single Variable Calculus",
-    "description": "A complete independent-study course in differentiation, integration, applications, and infinite series.",
-    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/", "subjects": ["Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, problems & exams"
-  },
-  {
-    "id": "yale-death", "kind": "course", "institution": "Yale University", "name": "Death",
-    "description": "A philosophical investigation of mortality, personal identity, immortality, the value of life, and attitudes toward death.",
-    "url": "https://oyc.yale.edu/death/phil-176", "subjects": ["Arts & Humanities", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video lectures"
-  },
-  {
-    "id": "yale-roman-architecture", "kind": "course", "institution": "Yale University", "name": "Roman Architecture",
-    "description": "Survey the buildings, engineering, urban planning, monuments, and visual culture of Rome and its empire.",
-    "url": "https://oyc.yale.edu/history-of-art/hsar-252", "subjects": ["Arts & Humanities", "Engineering"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video lectures"
-  },
-  {
-    "id": "ou-writing-fiction", "kind": "course", "institution": "The Open University", "name": "Start Writing Fiction",
-    "description": "Develop characters and settings, explore genre, and begin evaluating your strengths as a fiction writer.",
-    "url": "https://www.open.edu/openlearn/history-the-arts/creative-writing/start-writing-fiction/content-section-0/", "subjects": ["Arts & Humanities"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-entrepreneurship", "kind": "course", "institution": "The Open University", "name": "Entrepreneurship – From Ideas to Reality",
-    "description": "Turn an idea into a practical business model while exploring funding, risk, resources, and growth decisions.",
-    "url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality", "subjects": ["Business"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-working-teams", "kind": "course", "institution": "The Open University", "name": "Working in Teams",
-    "description": "Build practical teamwork skills across communication, roles, diversity, conflict, and distributed collaboration.",
-    "url": "https://www.open.edu/openlearn/money-business/working-teams/content-section-overview", "subjects": ["Business"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Self-paced course"
-  },
-  {
-    "id": "yale-game-theory", "kind": "course", "institution": "Yale University", "name": "Game Theory",
-    "description": "Learn strategic thinking through dominance, Nash equilibrium, signaling, incentives, bargaining, and repeated games.",
-    "url": "https://oyc.yale.edu/economics/econ-159", "subjects": ["Business", "Math", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, problems & exams"
-  },
-  {
-    "id": "mit-math-for-cs", "kind": "course", "institution": "MIT", "name": "Mathematics for Computer Science",
-    "description": "Study proofs, discrete structures, graph theory, counting, and probability for computer science and engineering.",
-    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/", "subjects": ["Computer Science", "Math"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video, text & problems"
-  },
-  {
-    "id": "ou-cyber-security", "kind": "course", "institution": "The Open University", "name": "Introduction to Cyber Security",
-    "description": "Recognize online threats and learn practical foundations in malware, networks, cryptography, identity, and risk.",
-    "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/", "subjects": ["Computer Science"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Interactive course"
-  },
-  {
-    "id": "ou-digital-childhood", "kind": "course", "institution": "The Open University", "name": "Childhood in the Digital Age",
-    "description": "Evaluate evidence about how digital technology affects children’s development, relationships, learning, and opportunity.",
-    "url": "https://www.open.edu/openlearn/openlearn/education-development/childhood-the-digital-age/content-section-overview", "subjects": ["Education", "Social Sciences"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-child-development", "kind": "course", "institution": "The Open University", "name": "Supporting Children’s Development",
-    "description": "An introductory course on development, learning, behavior, special educational needs, and disabilities.",
-    "url": "https://www.open.edu/openlearn/education-development/childhood-youth/supporting-childrens-development/content-section-overview", "subjects": ["Education", "Health & Medicine"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-ai-matters", "kind": "course", "institution": "The Open University", "name": "An Introduction to Artificial Intelligence",
-    "description": "Explore the history, opportunities, societal effects, ethical questions, and risks surrounding artificial intelligence.",
-    "url": "https://www.open.edu/openlearn/education-development/ai-matters", "subjects": ["Education", "Computer Science", "Social Sciences"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Short online course"
-  },
-  {
-    "id": "mit-aerospace", "kind": "course", "institution": "MIT", "name": "Introduction to Aerospace Engineering and Design",
-    "description": "Connect aeronautics, astronautics, physics, and design through foundational concepts and hands-on project materials.",
-    "url": "https://ocw.mit.edu/courses/16-00-introduction-to-aerospace-engineering-and-design-spring-2003/", "subjects": ["Engineering", "Science"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Projects & problem sets"
-  },
-  {
-    "id": "mit-energy-conversion", "kind": "course", "institution": "MIT", "name": "Fundamentals of Advanced Energy Conversion",
-    "description": "Apply thermodynamics, chemistry, and transport to energy conversion, storage, power, and transportation systems.",
-    "url": "https://ocw.mit.edu/courses/2-60j-fundamentals-of-advanced-energy-conversion-spring-2020/", "subjects": ["Engineering", "Science"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Notes, problems & projects"
-  },
-  {
-    "id": "yale-epidemics", "kind": "course", "institution": "Yale University", "name": "Epidemics in Western Society Since 1600",
-    "description": "Trace epidemic disease, public health, medicine, ethics, and social response from plague through modern outbreaks.",
-    "url": "https://oyc.yale.edu/history/hist-234", "subjects": ["Health & Medicine", "Arts & Humanities", "Social Sciences"],
-    "access": "Completely free", "certificate": "No certificate", "format": "Video lectures"
-  },
-  {
-    "id": "ou-public-health", "kind": "course", "institution": "The Open University", "name": "Introducing Public Health",
-    "description": "Understand the changing scope of public health and health promotion within local and global contexts.",
-    "url": "https://www.open.edu/openlearn/health-sports-psychology/public-health/introducing-public-health/content-section-0", "subjects": ["Health & Medicine", "Social Sciences"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Self-paced course"
-  },
-  {
-    "id": "ou-chinese", "kind": "course", "institution": "The Open University", "name": "Beginners’ Chinese: A Taster Course",
-    "description": "Try Mandarin pronunciation, tones, characters, greetings, numbers, and cultural conventions for absolute beginners.",
-    "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-0", "subjects": ["Languages"],
-    "access": "Completely free", "certificate": "Free statement", "format": "Interactive course"
-  },
-  {
-    "id": "ou-everyday-english", "kind": "course", "institution": "The Open University", "name": "Everyday English 1",
-    "description": "Strengthen practical speaking, listening, reading, and writing skills for everyday life, work, and further study.",
-    "url": "https://www.open.edu/openlearn/languages/everyday-english-1/", "subjects": ["Languages"],
-    "access": "Completely free", "certificate": "Free statement and badge", "format": "Interactive course"
-  }
-]
+{
+  "reviewedOn": "2026-10-24",
+  "entries": [
+    {
+      "id": "mit-ocw",
+      "kind": "portal",
+      "institution": "MIT",
+      "name": "MIT OpenCourseWare",
+      "description": "Thousands of course sites with notes, assignments, exams, and many full lecture series across MIT's curriculum.",
+      "url": "https://ocw.mit.edu/",
+      "subjects": [
+        "Arts & Humanities",
+        "Business",
+        "Computer Science",
+        "Education",
+        "Engineering",
+        "Health & Medicine",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Self-paced materials",
+      "featured": true
+    },
+    {
+      "id": "harvard-free",
+      "kind": "portal",
+      "institution": "Harvard University",
+      "name": "Harvard Free Courses",
+      "description": "A filtered catalog of Harvard courses that can be studied online for free, from literature and religion to health and data science.",
+      "url": "https://pll.harvard.edu/catalog/free",
+      "subjects": [
+        "Arts & Humanities",
+        "Business",
+        "Computer Science",
+        "Education",
+        "Health & Medicine",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Free learning",
+      "certificate": "Certificate may cost extra",
+      "format": "Courses",
+      "featured": true
+    },
+    {
+      "id": "stanford-everyone",
+      "kind": "portal",
+      "institution": "Stanford University",
+      "name": "Stanford for Everyone",
+      "description": "Stanford's public gateway to online learning, community programs, and selected free learning opportunities.",
+      "url": "https://www.stanford.edu/academics/everyone/",
+      "subjects": [
+        "Arts & Humanities",
+        "Business",
+        "Computer Science",
+        "Education",
+        "Health & Medicine",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Mixed catalog",
+      "certificate": "Varies by offering",
+      "format": "Courses & programs",
+      "featured": true
+    },
+    {
+      "id": "openlearn",
+      "kind": "portal",
+      "institution": "The Open University",
+      "name": "OpenLearn",
+      "description": "Hundreds of free courses in nine subject areas, from short introductions to longer, badged learning experiences.",
+      "url": "https://www.open.edu/openlearn/free-courses",
+      "subjects": [
+        "Arts & Humanities",
+        "Business",
+        "Computer Science",
+        "Education",
+        "Health & Medicine",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement; some free badges",
+      "format": "Self-paced courses",
+      "featured": true
+    },
+    {
+      "id": "yale-open",
+      "kind": "portal",
+      "institution": "Yale University",
+      "name": "Open Yale Courses",
+      "description": "Complete lecture courses with syllabi, readings, transcripts, exams, and downloadable video or audio.",
+      "url": "https://oyc.yale.edu/courses",
+      "subjects": [
+        "Arts & Humanities",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Lecture courses",
+      "featured": true
+    },
+    {
+      "id": "cmu-oli",
+      "kind": "portal",
+      "institution": "Carnegie Mellon University",
+      "name": "Open Learning Initiative",
+      "description": "Evidence-based courseware with interactive practice in STEM, languages, social sciences, and more.",
+      "url": "https://oli.cmu.edu/courses/independent-learner-courses/",
+      "subjects": [
+        "Computer Science",
+        "Education",
+        "Health & Medicine",
+        "Languages",
+        "Math",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Free & low-cost options",
+      "certificate": "Generally no certificate",
+      "format": "Interactive courses",
+      "featured": true
+    },
+    {
+      "id": "berkeley-moocs",
+      "kind": "portal",
+      "institution": "UC Berkeley",
+      "name": "Berkeley Online Learning",
+      "description": "Noncredit Berkeley courses on edX and Coursera, with many offerings available to audit at no charge.",
+      "url": "https://rtl.berkeley.edu/services-programs/edx-and-coursera",
+      "subjects": [
+        "Business",
+        "Computer Science",
+        "Education",
+        "Engineering",
+        "Health & Medicine",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Free to audit",
+      "certificate": "Certificate costs extra",
+      "format": "Platform courses",
+      "featured": false
+    },
+    {
+      "id": "michigan-online",
+      "kind": "portal",
+      "institution": "University of Michigan",
+      "name": "Michigan Online",
+      "description": "A broad catalog of open online courses and short public Teach-Outs, with access terms clearly shown per offering.",
+      "url": "https://online.umich.edu/catalog/",
+      "subjects": [
+        "Arts & Humanities",
+        "Business",
+        "Computer Science",
+        "Education",
+        "Health & Medicine",
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Free & paid options",
+      "certificate": "Varies by offering",
+      "format": "Courses & Teach-Outs",
+      "featured": false
+    },
+    {
+      "id": "mit-justice",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Justice",
+      "description": "An introduction to political philosophy through debates about equality, rights, property, and the role of government.",
+      "url": "https://ocw.mit.edu/courses/24-04j-justice-spring-2012/",
+      "subjects": [
+        "Arts & Humanities",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Full course materials"
+    },
+    {
+      "id": "mit-physics",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Classical Mechanics",
+      "description": "A foundational physics course covering motion, forces, energy, momentum, and rotational dynamics.",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "subjects": [
+        "Science",
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video & problem sets"
+    },
+    {
+      "id": "yale-psych",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Introduction to Psychology",
+      "description": "Explore thought and behavior through perception, learning, memory, emotion, development, and social psychology.",
+      "url": "https://oyc.yale.edu/psychology/psyc-110",
+      "subjects": [
+        "Health & Medicine",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video lectures"
+    },
+    {
+      "id": "yale-finance",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Financial Markets",
+      "description": "An overview of risk, insurance, banking, behavioral finance, and the institutions that shape modern markets.",
+      "url": "https://oyc.yale.edu/economics/econ-252-11",
+      "subjects": [
+        "Business",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video lectures"
+    },
+    {
+      "id": "ou-climate",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Climate change: transitions to sustainability",
+      "description": "Study the social and technological transitions needed to respond to climate change and build a sustainable future.",
+      "url": "https://www.open.edu/openlearn/nature-environment/climate-change-transitions-sustainability/content-section-overview",
+      "subjects": [
+        "Science",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "harvard-literature",
+      "kind": "course",
+      "institution": "Harvard University",
+      "name": "Masterpieces of World Literature",
+      "description": "Read major works across cultures and examine how literature travels between languages, places, and eras.",
+      "url": "https://pll.harvard.edu/course/masterpieces-world-literature",
+      "subjects": [
+        "Arts & Humanities",
+        "Languages"
+      ],
+      "access": "Free learning",
+      "certificate": "Verified certificate costs extra",
+      "format": "Online course"
+    },
+    {
+      "id": "harvard-health",
+      "kind": "course",
+      "institution": "Harvard University",
+      "name": "The Health Effects of Climate Change",
+      "description": "Learn how climate change affects human health and what communities can do to reduce those effects.",
+      "url": "https://pll.harvard.edu/course/health-effects-climate-change",
+      "subjects": [
+        "Health & Medicine",
+        "Science"
+      ],
+      "access": "Free learning",
+      "certificate": "Verified certificate costs extra",
+      "format": "Online course"
+    },
+    {
+      "id": "mit-entrepreneurship",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Entrepreneurial Marketing",
+      "description": "Practical frameworks for customer discovery, market segmentation, positioning, and go-to-market strategy.",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/",
+      "subjects": [
+        "Business"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Course materials"
+    },
+    {
+      "id": "mit-python",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Introduction to Computer Science and Programming in Python",
+      "description": "Learn the foundations of computation and build practical programming skills in Python, with no prior coding experience required.",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "subjects": [
+        "Computer Science"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, notes & assignments"
+    },
+    {
+      "id": "mit-algorithms",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Introduction to Algorithms",
+      "description": "Study data structures, algorithmic paradigms, performance analysis, and mathematical models for computational problems.",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "subjects": [
+        "Computer Science",
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, problems & exams"
+    },
+    {
+      "id": "mit-circuits",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Circuits and Electronics",
+      "description": "Build a foundation in circuit models, digital logic, amplifiers, energy storage, and electronic system design.",
+      "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+      "subjects": [
+        "Engineering",
+        "Computer Science"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, problems & exams"
+    },
+    {
+      "id": "mit-dynamics",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Engineering Dynamics",
+      "description": "Explore motion, forces, angular momentum, rigid-body rotation, Lagrange equations, and mechanical vibration.",
+      "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/",
+      "subjects": [
+        "Engineering",
+        "Science",
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video & problem sets"
+    },
+    {
+      "id": "ou-open-education",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Open Education",
+      "description": "Examine how openness, technology, licensing, and new models of participation are reshaping education.",
+      "url": "https://www.open.edu/openlearn/education-development/open-education/content-section-0",
+      "subjects": [
+        "Education"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-teaching-online",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Take Your Teaching Online",
+      "description": "Learn how to plan, support, and deliver effective online learning for students in education or workplace training.",
+      "url": "https://www.open.edu/openlearn/education-development/education/take-your-teaching-online/content-section-overview",
+      "subjects": [
+        "Education"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-spanish",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Getting Started with Spanish 1",
+      "description": "Develop beginner Spanish pronunciation and everyday communication through guided activities and cultural context.",
+      "url": "https://www.open.edu/openlearn/languages/getting-started-spanish-1",
+      "subjects": [
+        "Languages"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Interactive course"
+    },
+    {
+      "id": "ou-french",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Get Ready for Beginners’ French",
+      "description": "Try practical French while exploring the language, its cultures, and the habits that help new language learners succeed.",
+      "url": "https://www.open.edu/openlearn/languages/get-ready-beginners-french/content-section-overview",
+      "subjects": [
+        "Languages"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Interactive course"
+    },
+    {
+      "id": "mit-linear-algebra",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Linear Algebra",
+      "description": "Understand matrices, vector spaces, determinants, eigenvalues, and the linear algebra used across science and engineering.",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "subjects": [
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, problems & exams"
+    },
+    {
+      "id": "mit-calculus",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Single Variable Calculus",
+      "description": "A complete independent-study course in differentiation, integration, applications, and infinite series.",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "subjects": [
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, problems & exams"
+    },
+    {
+      "id": "yale-death",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Death",
+      "description": "A philosophical investigation of mortality, personal identity, immortality, the value of life, and attitudes toward death.",
+      "url": "https://oyc.yale.edu/death/phil-176",
+      "subjects": [
+        "Arts & Humanities",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video lectures"
+    },
+    {
+      "id": "yale-roman-architecture",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Roman Architecture",
+      "description": "Survey the buildings, engineering, urban planning, monuments, and visual culture of Rome and its empire.",
+      "url": "https://oyc.yale.edu/history-of-art/hsar-252",
+      "subjects": [
+        "Arts & Humanities",
+        "Engineering"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video lectures"
+    },
+    {
+      "id": "ou-writing-fiction",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Start Writing Fiction",
+      "description": "Develop characters and settings, explore genre, and begin evaluating your strengths as a fiction writer.",
+      "url": "https://www.open.edu/openlearn/history-the-arts/creative-writing/start-writing-fiction/content-section-0/",
+      "subjects": [
+        "Arts & Humanities"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-entrepreneurship",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Entrepreneurship – From Ideas to Reality",
+      "description": "Turn an idea into a practical business model while exploring funding, risk, resources, and growth decisions.",
+      "url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality",
+      "subjects": [
+        "Business"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-working-teams",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Working in Teams",
+      "description": "Build practical teamwork skills across communication, roles, diversity, conflict, and distributed collaboration.",
+      "url": "https://www.open.edu/openlearn/money-business/working-teams/content-section-overview",
+      "subjects": [
+        "Business"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "yale-game-theory",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Game Theory",
+      "description": "Learn strategic thinking through dominance, Nash equilibrium, signaling, incentives, bargaining, and repeated games.",
+      "url": "https://oyc.yale.edu/economics/econ-159",
+      "subjects": [
+        "Business",
+        "Math",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, problems & exams"
+    },
+    {
+      "id": "mit-math-for-cs",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Mathematics for Computer Science",
+      "description": "Study proofs, discrete structures, graph theory, counting, and probability for computer science and engineering.",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+      "subjects": [
+        "Computer Science",
+        "Math"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video, text & problems"
+    },
+    {
+      "id": "ou-cyber-security",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Introduction to Cyber Security",
+      "description": "Recognize online threats and learn practical foundations in malware, networks, cryptography, identity, and risk.",
+      "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/",
+      "subjects": [
+        "Computer Science"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Interactive course"
+    },
+    {
+      "id": "ou-digital-childhood",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Childhood in the Digital Age",
+      "description": "Evaluate evidence about how digital technology affects children’s development, relationships, learning, and opportunity.",
+      "url": "https://www.open.edu/openlearn/openlearn/education-development/childhood-the-digital-age/content-section-overview",
+      "subjects": [
+        "Education",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-child-development",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Supporting Children’s Development",
+      "description": "An introductory course on development, learning, behavior, special educational needs, and disabilities.",
+      "url": "https://www.open.edu/openlearn/education-development/childhood-youth/supporting-childrens-development/content-section-overview",
+      "subjects": [
+        "Education",
+        "Health & Medicine"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-ai-matters",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "An Introduction to Artificial Intelligence",
+      "description": "Explore the history, opportunities, societal effects, ethical questions, and risks surrounding artificial intelligence.",
+      "url": "https://www.open.edu/openlearn/education-development/ai-matters",
+      "subjects": [
+        "Education",
+        "Computer Science",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Short online course"
+    },
+    {
+      "id": "mit-aerospace",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Introduction to Aerospace Engineering and Design",
+      "description": "Connect aeronautics, astronautics, physics, and design through foundational concepts and hands-on project materials.",
+      "url": "https://ocw.mit.edu/courses/16-00-introduction-to-aerospace-engineering-and-design-spring-2003/",
+      "subjects": [
+        "Engineering",
+        "Science"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Projects & problem sets"
+    },
+    {
+      "id": "mit-energy-conversion",
+      "kind": "course",
+      "institution": "MIT",
+      "name": "Fundamentals of Advanced Energy Conversion",
+      "description": "Apply thermodynamics, chemistry, and transport to energy conversion, storage, power, and transportation systems.",
+      "url": "https://ocw.mit.edu/courses/2-60j-fundamentals-of-advanced-energy-conversion-spring-2020/",
+      "subjects": [
+        "Engineering",
+        "Science"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Notes, problems & projects"
+    },
+    {
+      "id": "yale-epidemics",
+      "kind": "course",
+      "institution": "Yale University",
+      "name": "Epidemics in Western Society Since 1600",
+      "description": "Trace epidemic disease, public health, medicine, ethics, and social response from plague through modern outbreaks.",
+      "url": "https://oyc.yale.edu/history/hist-234",
+      "subjects": [
+        "Health & Medicine",
+        "Arts & Humanities",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "No certificate",
+      "format": "Video lectures"
+    },
+    {
+      "id": "ou-public-health",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Introducing Public Health",
+      "description": "Understand the changing scope of public health and health promotion within local and global contexts.",
+      "url": "https://www.open.edu/openlearn/health-sports-psychology/public-health/introducing-public-health/content-section-0",
+      "subjects": [
+        "Health & Medicine",
+        "Social Sciences"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Self-paced course"
+    },
+    {
+      "id": "ou-chinese",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Beginners’ Chinese: A Taster Course",
+      "description": "Try Mandarin pronunciation, tones, characters, greetings, numbers, and cultural conventions for absolute beginners.",
+      "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-0",
+      "subjects": [
+        "Languages"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement",
+      "format": "Interactive course"
+    },
+    {
+      "id": "ou-everyday-english",
+      "kind": "course",
+      "institution": "The Open University",
+      "name": "Everyday English 1",
+      "description": "Strengthen practical speaking, listening, reading, and writing skills for everyday life, work, and further study.",
+      "url": "https://www.open.edu/openlearn/languages/everyday-english-1/",
+      "subjects": [
+        "Languages"
+      ],
+      "access": "Completely free",
+      "certificate": "Free statement and badge",
+      "format": "Interactive course"
+    }
+  ]
+}

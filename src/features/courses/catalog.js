@@ -1,4 +1,7 @@
-import catalog from "../../data/courses.json";
+import courseData from "../../data/courses.json";
+
+const catalog = courseData.entries;
+export const coursesReviewedOn = courseData.reviewedOn;
 
 export const ALL_SUBJECTS = "All";
 export const ALL_PLATFORMS = "All platforms";

@@ -1,5 +1,5 @@
 // Source list for the selected search path, or for a keyword search.
-export default function SourcePanel({ title, intro, sources }) {
+export default function SourcePanel({ title, intro, note, sources }) {
   return (
     <section
       className="source-panel"
@@ -9,7 +9,7 @@ export default function SourcePanel({ title, intro, sources }) {
       <div className="source-panel-heading">
         <div>
           <span className="resource-count">
-            {`${sources.length} ${sources.length === 1 ? "result" : "results"} · Initial research`}
+            {`${sources.length} ${sources.length === 1 ? "result" : "results"} · ${note}`}
           </span>
           <h3 id="source-category-title" aria-live="polite">
             {title}

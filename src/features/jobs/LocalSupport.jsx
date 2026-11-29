@@ -1,20 +1,6 @@
-const organizations = [
-  {
-    name: "work2future",
-    area: "San José and south Santa Clara County",
-    url: "https://www.work2future.org/",
-  },
-  {
-    name: "NOVAworks",
-    area: "Peninsula and north Santa Clara County",
-    url: "https://novaworks.org/career-seekers/",
-  },
-  {
-    name: "EASTBAYWorks",
-    area: "Alameda and Contra Costa counties",
-    url: "https://www.eastbayworks.com/job-seekers/",
-  },
-];
+import jobData from "../../data/jobs.json";
+
+const organizations = jobData.localSupport;
 
 // Public workforce organizations for job-search help.
 export default function LocalSupport() {

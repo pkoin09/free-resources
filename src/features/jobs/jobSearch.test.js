@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { categories } from "./categories";
+import jobData from "../../data/jobs.json";
+
+const { categories } = jobData;
 import { buildJobSearches } from "./jobSearch";
 
 const byName = (results) => Object.fromEntries(results.map((r) => [r.name, r]));

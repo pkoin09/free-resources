@@ -22,6 +22,9 @@ describe("JobsPage", () => {
       "true",
     );
     expect(sourceNames()).toHaveLength(10);
+    expect(
+      screen.getByText(/10 results · Reviewed November 2026/),
+    ).toBeInTheDocument();
   });
 
   it("switches the source list when a path is chosen", async () => {

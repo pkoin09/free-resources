@@ -6,12 +6,14 @@ import PortalCard from "../features/courses/PortalCard";
 import ResourceCard from "../features/courses/ResourceCard";
 import {
   courses,
+  coursesReviewedOn,
   defaultFilters,
   filterCourses,
   hasActiveFilters,
   portals,
   RESULT_LIMIT,
 } from "../features/courses/catalog";
+import { formatMonthYear } from "../lib/dates";
 import "../styles/pages/courses.css";
 
 const accessNotes = [
@@ -153,7 +155,8 @@ export default function CoursesPage() {
             <p>
               This directory was assembled to share researched links in a
               clearer format. Access terms vary, so the labels distinguish
-              materials, credentials, and course provenance.
+              materials, credentials, and course provenance. Links and access
+              terms were last reviewed in {formatMonthYear(coursesReviewedOn)}.
             </p>
           </div>
           <div className="access-steps">

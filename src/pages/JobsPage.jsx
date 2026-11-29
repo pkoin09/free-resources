@@ -4,14 +4,18 @@ import CategoryGrid from "../features/jobs/CategoryGrid";
 import JobSearchControls from "../features/jobs/JobSearchControls";
 import LocalSupport from "../features/jobs/LocalSupport";
 import SourcePanel from "../features/jobs/SourcePanel";
-import { categories } from "../features/jobs/categories";
+import jobData from "../data/jobs.json";
 import {
   buildJobSearches,
   DEFAULT_AREA,
   DEFAULT_DAYS,
   searchResultsIntro,
 } from "../features/jobs/jobSearch";
+import { formatMonthYear } from "../lib/dates";
 import "../styles/pages/jobs.css";
+
+const { categories } = jobData;
+const reviewedNote = `Reviewed ${formatMonthYear(jobData.reviewedOn)}`;
 
 const applyingSteps = [
   [
@@ -45,11 +49,13 @@ export default function JobsPage() {
     ? {
         title: `Search for “${keyword}”`,
         intro: searchResultsIntro,
+        note: "Initial research",
         sources: buildJobSearches(keyword, area, days),
       }
     : {
         title: `${category.title} · ${category.sources.length} starting points`,
         intro: category.intro,
+        note: reviewedNote,
         sources: category.sources,
       };
 
