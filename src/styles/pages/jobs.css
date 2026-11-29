@@ -38,6 +38,7 @@
 }
 .job-search-field input {
   min-width: 0;
+  min-height: var(--tap);
 }
 .job-search-field input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
@@ -63,6 +64,7 @@
 }
 .job-location-field select {
   appearance: none;
+  min-height: var(--tap);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -344,7 +346,15 @@
 
 @media (max-width: 700px) {
   .category-section {
-    padding: 5rem 1rem;
+    padding: 3.5rem 1rem;
+  }
+  /* 16px keeps iOS Safari from zooming in when the field is focused. */
+  .job-location-field select {
+    font-size: 16px;
+  }
+  .source-meta,
+  .resource-count {
+    font-size: 0.65rem;
   }
   .job-search-controls {
     grid-template-columns: 1fr;
@@ -368,13 +378,17 @@
   }
   .category-card {
     min-height: 0;
-    padding: 1.2rem;
+    padding: 1rem 1.2rem;
   }
   .category-card h3 {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
+    font-size: 1.35rem;
   }
   .category-card > p {
-    margin-bottom: 0.8rem;
+    margin-bottom: 0;
+  }
+  .category-cta {
+    display: none;
   }
   .source-panel-heading,
   .local-help-heading {
@@ -392,7 +406,7 @@
   .info-section {
     grid-template-columns: 1fr;
     gap: 3rem;
-    padding: 5rem 1rem;
+    padding: 3.5rem 1rem;
   }
 }
 

@@ -130,6 +130,9 @@
   font-size: 0.78rem;
   font-weight: 700;
 }
+.search-field input {
+  min-height: var(--tap);
+}
 .select-field > svg {
   position: absolute;
   right: 1rem;
@@ -325,7 +328,7 @@
 @media (max-width: 700px) {
   .university-section,
   .explore-section {
-    padding: 5rem 1rem;
+    padding: 3.5rem 1rem;
   }
   .access-section h2 {
     font-size: 3.5rem;
@@ -363,7 +366,6 @@
   }
   .portal-institution {
     display: block;
-    font-size: 0.56rem;
     line-height: 1.3;
   }
   .portal-card h3 {
@@ -391,6 +393,16 @@
     border-left: 0;
     border-top: 1px solid var(--line);
     min-height: 64px;
+  }
+  /* 16px keeps iOS Safari from zooming in when the field is focused. */
+  .select-field select {
+    font-size: 16px;
+  }
+  .select-field span,
+  .portal-institution,
+  .card-meta,
+  .tags span {
+    font-size: 0.65rem;
   }
   .search-field button {
     min-width: var(--tap);
@@ -420,7 +432,7 @@
   .access-section {
     grid-template-columns: 1fr;
     gap: 3rem;
-    padding: 5rem 1rem;
+    padding: 3.5rem 1rem;
   }
 }
 
@@ -444,5 +456,18 @@
   }
   .access-steps svg {
     display: none;
+  }
+}
+
+/* Touch screens: the dropdown itself fills the field, so the whole box opens it. */
+@media (pointer: coarse) {
+  .select-field {
+    padding-block: 0.6rem 0.1rem;
+  }
+  .select-field select {
+    min-height: var(--tap);
+  }
+  .select-field > svg {
+    bottom: 1.2rem;
   }
 }
