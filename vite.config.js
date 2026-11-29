@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import sitePlugin from "./scripts/vite-site-plugin.js";
 
 export default defineConfig(({ command }) => ({
-  plugins: [react()],
+  plugins: [react(), sitePlugin()],
   // Relative asset URLs so the build works under a GitHub Pages subpath.
   base: command === "build" ? "./" : "/",
   build: {
