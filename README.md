@@ -13,11 +13,14 @@ pnpm dev
 
 Create a production build with `pnpm build`. The generated site is written to `dist/`.
 
-## Maintain the catalog
+## Maintain the content
 
-All listings live in `src/data/courses.json`. Add or edit an object there; the subject dropdown is generated automatically from the `subjects` arrays.
+All listings live in `src/data/`:
 
-Each listing should:
+- `courses.json` holds `reviewedOn` and `entries` (university collections and individual courses). The subject dropdown is generated from the `subjects` arrays.
+- `jobs.json` holds `reviewedOn`, the six job search `categories` with their `sources`, and the `localSupport` organizations.
+
+Each course listing should:
 
 - link directly to an official university source;
 - describe free access precisely (`Completely free`, `Free learning`, `Free to audit`, or a clearly labeled mixed catalog);
@@ -27,7 +30,14 @@ Each listing should:
 
 Keep the institution and platform separate. For example, a HarvardX course hosted on edX should use `institution: "Harvard University"` and `platform: "edX"`, and should appear only once in the catalog.
 
-Check links and access terms periodically because course platforms change their pricing and enrollment rules.
+When a job source note depends on a date (a paused program, an intake that reopens), add `"recheckBy": "YYYY-MM-DD"` to that source.
+
+After re-checking a file's links and terms, update its `reviewedOn`. The pages show that date to visitors.
+
+### Automatic checks
+
+- `pnpm test` validates both files: required fields, `https://` links, no duplicates.
+- Every Monday, the **Content checks** workflow opens (or comments on) a GitHub issue when links are dead, a file's `reviewedOn` is older than 180 days, or a `recheckBy` date has passed. Run `pnpm check:content` to see the date report locally.
 
 ## Deploy to GitHub Pages
 
@@ -56,8 +66,9 @@ src/
   components/                 Site header, footer, wordmark, page layout, links
   pages/                      Home, Courses, and Jobs page assembly and state
   features/courses/           Catalog filtering and course UI components
-  features/jobs/              Job categories, search-URL builder, jobs UI
-  data/courses.json           University and course catalog
+  features/jobs/              Search-URL builder and jobs UI components
+  data/                       courses.json, jobs.json, and their shape/freshness checks
+  lib/                        Small shared helpers (date formatting)
   styles/
     tokens.css                Colors, spacing, and typography tokens
     global.css                Base, accessibility, header/footer, shared sections
@@ -70,7 +81,8 @@ src/
 - `src/entries/` holds one file per HTML page; it only calls `renderPage` with that page.
 - `src/pages/` assembles each page, its copy, and its state.
 - `src/components/` contains UI shared across pages, including the header, footer, and page layout.
-- `src/features/<name>/` owns a page domain's components, data, and logic. Keep logic in plain functions (e.g. `filterCourses`, `buildJobSearches`) so it can be tested without the UI.
+- `src/data/` holds the site's content as JSON, plus the checks that keep it valid and fresh.
+- `src/features/<name>/` owns a page domain's components and logic. Keep logic in plain functions (e.g. `filterCourses`, `buildJobSearches`) so it can be tested without the UI.
 - `src/styles/global.css` holds rules used by more than one page; anything used by one page goes in `styles/pages/<page>.css`, imported by that page.
 - Colors and repeated values go in `tokens.css` as custom properties.
 
