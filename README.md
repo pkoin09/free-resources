@@ -73,7 +73,13 @@ src/
     tokens.css                Colors, spacing, and typography tokens
     global.css                Base, accessibility, header/footer, shared sections
     pages/                    home.css, courses.css, jobs.css (page-only rules)
+  lib/useSearchParamsState.js Filters/search kept in the URL (shareable views)
   test/setup.js               Test matchers
+public/                       Favicon, Apple touch icon, link-preview image
+scripts/
+  vite-site-plugin.js         Site URL, link-preview tags, sitemap, 404 page
+  prerender.js                Writes server-rendered HTML into each built page
+  check-content.js            Weekly review-date check
 ```
 
 ## Project ownership
@@ -97,4 +103,8 @@ pnpm test     # Vitest unit and page interaction tests
 pnpm check    # all of the above plus a production build
 ```
 
-The deploy workflow runs lint and tests before building.
+The deploy workflow runs lint and tests before building. Tests include axe accessibility checks on every page; color contrast needs a real browser, so re-check it when changing colors (small text needs 4.5:1, so use `--orange-text` rather than `--orange` for small orange labels).
+
+`pnpm build` pre-renders every page to static HTML (content is visible before JavaScript loads), and React hydrates it in the browser. `pnpm dev` renders client-side only.
+
+If the site moves to a new URL, change `SITE_URL` in `scripts/vite-site-plugin.js`.
