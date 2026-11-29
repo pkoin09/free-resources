@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 // Fonts are bundled with the site (no Google Fonts request): DM Sans for
 // text, and Fraunces italic (variable, with optical sizing) for accents.
 import "@fontsource/dm-sans/400.css";
@@ -12,10 +12,15 @@ import "../styles/global.css";
 
 // Mounts one page into #root. Each HTML entry has its own small entry module
 // (src/entries/*.jsx), so a page only bundles its own components and styles.
+// Production builds ship pre-rendered HTML (scripts/prerender.js), which is
+// hydrated; the dev server starts empty and renders from scratch.
 export function renderPage(Page) {
-  createRoot(document.getElementById("root")).render(
+  const root = document.getElementById("root");
+  const page = (
     <StrictMode>
       <Page />
-    </StrictMode>,
+    </StrictMode>
   );
+  if (root.hasChildNodes()) hydrateRoot(root, page);
+  else createRoot(root).render(page);
 }
