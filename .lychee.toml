@@ -1,0 +1,12 @@
+# Link check settings for the weekly content workflow (.github/workflows/content-checks.yml).
+
+# Several sources block automated requests (Indeed, OpenLearn, Snagajob,
+# Michigan Online answer bots with 403), and some rate-limit (429). Those are
+# not dead links; 404/410, DNS failures, and timeouts still fail the check.
+accept = ["200..=299", "403", "429"]
+
+max_retries = 3
+retry_wait_time = 10
+timeout = 30
+max_concurrency = 8
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
