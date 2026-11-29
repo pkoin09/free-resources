@@ -72,6 +72,7 @@ export default function CoursesPage() {
       footerDescription="A research directory of publicly accessible university learning."
     >
       <main id="top">
+        <h1 className="sr-only">Free university courses and learning</h1>
         {/* 01 University collections */}
         <section className="university-section" id="universities">
           <div className="section-label">01 / University collections</div>

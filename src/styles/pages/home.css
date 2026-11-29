@@ -48,7 +48,7 @@
   background: var(--lime);
 }
 .home-choice-number {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;

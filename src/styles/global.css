@@ -166,7 +166,7 @@ h1 em {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .section-label {
   margin-bottom: 1rem;

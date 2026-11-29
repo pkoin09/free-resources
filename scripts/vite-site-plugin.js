@@ -44,7 +44,7 @@ const notFoundPage = `<!doctype html>
       body { margin: 0; min-height: 100vh; display: grid; place-items: center;
         background: #f4f1e9; color: #142b25; font-family: system-ui, sans-serif; padding: 1.5rem; }
       main { max-width: 34rem; }
-      small { color: #ed6338; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      small { color: #c73d12; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
       h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); line-height: 0.95; letter-spacing: -0.05em; margin: 1rem 0; }
       p { color: #50615b; line-height: 1.6; }
       nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }

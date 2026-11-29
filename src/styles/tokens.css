@@ -2,10 +2,14 @@
 :root {
   --ink: #142b25;
   --ink-light: #50615b;
-  --ink-mid: #5b6863;
+  --ink-mid: #515d59;
   --paper: #f4f1e9;
   --surface: #fffdf8;
-  --orange: #ed6338;
+  /* Brand orange: large text, icons, focus ring (meets 3:1 on paper). */
+  --orange: #ec5c2f;
+  /* Small orange text needs 4.5:1: on paper/surface, and on lime cards. */
+  --orange-text: #c73d12;
+  --orange-on-lime: #b43710;
   --orange-soft: #f38a66;
   --lime: #dce96f;
   --mint: #c8ddd2;

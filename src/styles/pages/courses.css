@@ -31,7 +31,7 @@
 }
 .portal-count {
   font-size: 0.65rem;
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 700;
 }
 .portal-card > div:nth-child(2) {
@@ -123,7 +123,7 @@
   font-size: 0.56rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #71807b;
+  color: #6b7974;
 }
 .select-field select {
   appearance: none;
@@ -171,7 +171,7 @@
 }
 .card-index {
   align-self: start;
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 0.68rem;
   font-weight: 700;
 }

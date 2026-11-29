@@ -104,6 +104,7 @@ export default function JobsPage() {
       footerDescription="Independent job-source research for the Bay Area corridor."
     >
       <main id="top">
+        <h1 className="sr-only">Bay Area job search guide</h1>
         {/* 01 Job search paths */}
         <section className="category-section" id="guide">
           <div className="section-label">01 / Job search paths</div>

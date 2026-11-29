@@ -103,13 +103,17 @@
 .category-card[aria-pressed="true"] {
   background: var(--lime);
 }
+.category-card:hover .category-index,
+.category-card[aria-pressed="true"] .category-index {
+  color: var(--orange-on-lime);
+}
 .category-card:focus-visible {
   position: relative;
   z-index: 1;
 }
 .category-index {
   font-size: 0.65rem;
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 700;
 }
 .category-card h3 {
@@ -161,7 +165,7 @@
   line-height: 1.6;
 }
 .resource-count {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -182,7 +186,7 @@
   border-bottom: 1px solid var(--line);
 }
 .source-index {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -273,7 +277,7 @@
   text-decoration: none;
 }
 .local-help-list a:hover strong {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .local-help-list strong,
 .local-help-list small {
