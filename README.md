@@ -2,6 +2,10 @@
 
 A styled, accessible, and easy-to-share directory of free learning from official university sources. It is designed for free hosting on GitHub Pages and distinguishes genuinely free materials from courses where learning is free but certificates or graded features may cost extra.
 
+It also has a Jobs page with job search paths and local support organizations.
+
+**Live site:** <https://pkoin09.github.io/free-resources/>
+
 ## Run locally
 
 You need Node.js 22 or later (matches the deploy workflow) and pnpm.
